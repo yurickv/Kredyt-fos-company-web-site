@@ -32,13 +32,17 @@ export const onDemandDeposit = {
   rate: [8],
 };
 export const accumulativeDeposit = {
-  title: 'Для накопичення',
+  title: 'Накопичувальний',
   termOne: true,
   termTwo: true,
   termThree: false,
   termFour: true,
-  termine: [3, 12, 18],
-  rate: [15, 15.5, 18],
+  termine: [3, 12, 18, 24],
+  // Два варіанти ставок: вища ставка — нижчий % перерахунку при достроковому поверненні
+  rateOptions: [
+    { rate: [16, 15.5, 17, 18], earlyReturnRate: 2 },
+    { rate: [16, 12, 13, 14], earlyReturnRate: 8 },
+  ],
 };
 
 export const depositDocuments = [

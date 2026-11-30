@@ -16,19 +16,21 @@ const warningParagraphs = [
 export const SectionWarning = () => {
   return (
     <section className="bg-netural_100 pb-[50px]" id="warningDeposit">
-      <div className="div-container text-primary_700">
-        <h2 className="text-primary_400 text-2xl md:text-[32px] font-bold">
-          Попередження про:
-        </h2>
-        <ul className="mt-4 flex flex-col gap-2 list-disc pl-5">
-          {warningTopics.map((topic) => (
-            <li key={topic}>{topic}</li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-col gap-4">
-          {warningParagraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      <div className="div-container">
+        <div className="border border-primary_700 rounded-md p-4 md:p-8 text-primary_700">
+          <h2 className="text-primary_400 text-2xl md:text-[32px] font-bold">
+            Попередження про:
+          </h2>
+          <ul className="mt-4 flex flex-col gap-2 list-disc pl-5">
+            {warningTopics.map((topic) => (
+              <li key={topic}>{topic}</li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col gap-4">
+            {warningParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
