@@ -13,30 +13,75 @@ export const depositAccumPersent = [
 ];
 
 export const terminableDeposit = {
-  title: "Строковий",
+  title: 'Строковий',
   termOne: false,
   termTwo: true,
   termThree: false,
   termFour: true,
-  termine: [3, 12, 18, 24, 36, 48],
-  rate: [14, 15, 17, 18, 20, 23],
+  termine: [36, 48],
+  rate: [20, 23],
 };
 
 export const onDemandDeposit = {
-  title: "На вимогу",
+  title: 'На вимогу',
   termOne: true,
   termTwo: true,
   termThree: true,
   termFour: true,
-  termine: ["0-48"],
+  termine: ['1-48'],
   rate: [8],
 };
 export const accumulativeDeposit = {
-  title: "Для накопичення",
+  title: 'Для накопичення',
   termOne: true,
   termTwo: true,
   termThree: false,
   termFour: true,
-  termine: [12, 18],
-  rate: [14, 15],
+  termine: [3, 12, 18],
+  rate: [15, 15.5, 18],
 };
+
+export const depositDocuments = [
+  {
+    title: 'Процентні ставки на депозитні продукти',
+    href: 'https://drive.google.com/file/d/1mbZCd28n6Tq_5Ktznx_e6TePV1PlqeKa/view?usp=sharing',
+  },
+  {
+    title:
+      'Інформація споживачу щодо надання фінансової послуги із залучення коштів та банківських металів, що підлягають поверненню',
+    href: 'https://drive.google.com/file/d/10mvOVS-XitAi34hsl8_IcclJecgOrywO/view?usp=sharing',
+  },
+  {
+    title: 'Примірний договір. Депозитний продукт «СТРОКОВИЙ»',
+    href: 'https://drive.google.com/file/d/1SQGU5j0c0RHgZ4CtdjwTFPzkrWclzn1N/view?usp=sharing',
+  },
+  {
+    title: 'Примірний договір. Депозитний продукт «НАКОПИЧУВАЛЬНИЙ»',
+    href: 'https://drive.google.com/file/d/1WpSJUrwgxO4O7hmXmUW9xWU0m1zUPmy9/view?usp=drive_link',
+  },
+  {
+    title: 'Примірний договір. Депозитний продукт «НА ВИМОГУ»',
+    href: 'https://drive.google.com/file/d/1D8K37nMTFMUzMu6M2avLClzcmqpSuIXl/view?usp=drive_link',
+  },
+  {
+    title: 'Правила надання фінансових послуг кредитною спілкою',
+    href: 'https://drive.google.com/file/d/1P3wUXILYGmvk_yv2eglXw4ELj62CMVLr/view?usp=drive_link',
+  },
+  {
+    title: 'Істотні характеристики послуги. Депозитний продукт «СТРОКОВИЙ»',
+    href: 'https://drive.google.com/file/d/1f4cI_B0DOtlEfagj9dYgm5zm9va78cUx/view?usp=drive_link',
+  },
+  {
+    title:
+      'Істотні характеристики послуги. Депозитний продукт «НАКОПИЧУВАЛЬНИЙ»',
+    href: 'https://drive.google.com/file/d/16C3T5Bj90fs53o3zQpFUhRI1D3sCHSyw/view?usp=drive_link',
+  },
+  {
+    title: 'Істотні характеристики послуги. Депозитний продукт «НА ВИМОГУ»',
+    href: 'https://drive.google.com/file/d/16rUMBWVdy5HHioomuLUtrp9q5eakFehw/view?usp=drive_link',
+  },
+  {
+    title: 'Приклади розрахунків калькулятора',
+    href: 'https://drive.google.com/file/d/1qZGmpOptBrJMijWzBggQIXhhmR67hhM_/view?usp=sharing',
+  },
+];

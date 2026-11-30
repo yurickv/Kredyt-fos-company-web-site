@@ -9,6 +9,34 @@ export const DocumentArchive = () => {
 
       <ul>
         <li className="border-b border-primary_100 pb-4">
+          <a href="#" className="flex gap-3 mt-6 cursor-pointer">
+            <div className="w-6 h-6">
+              <PdfIcon />
+            </div>{' '}
+            <span className="md:text-lg">
+              Процентні ставки на внески, на депозитні рахунки 2025
+            </span>
+          </a>
+        </li>
+        <li className="border-b border-primary_100 pb-4">
+          <a href="#" className="flex gap-3 mt-6 cursor-pointer">
+            <div className="w-6 h-6">
+              <PdfIcon />
+            </div>{' '}
+            <span className="md:text-lg">Примірний договір 2025</span>
+          </a>
+        </li>
+        <li className="border-b border-primary_100 pb-4">
+          <a href="#" className="flex gap-3 mt-6 cursor-pointer">
+            <div className="w-6 h-6">
+              <PdfIcon />
+            </div>{' '}
+            <span className="md:text-lg">
+              Правила надання фінансових послуг 2025
+            </span>
+          </a>
+        </li>
+        <li className="border-b border-primary_100 pb-4">
           <a
             target="_blank"
             rel="noopener noreferrer"

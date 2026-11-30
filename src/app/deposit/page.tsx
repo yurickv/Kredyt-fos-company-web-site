@@ -2,6 +2,7 @@ import { SectionDepositCalc } from "@/components/deposit-page/sectionDepositCalc
 import { SectionDocuments } from "@/components/deposit-page/sectionDocuments";
 import { SectionInfo } from "@/components/deposit-page/sectionInfo";
 import { SectionInfoCard } from "@/components/deposit-page/sectionInfoCard";
+import { SectionWarning } from "@/components/deposit-page/sectionWarning";
 import { SectionConsultForm } from "@/components/main-page/sectionConsult/sectionConsult";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -51,6 +52,7 @@ const Deposit = () => {
       <SectionInfo />
       <SectionConsultForm />
       <SectionDocuments />
+      <SectionWarning />
     </main>
   );
 };
