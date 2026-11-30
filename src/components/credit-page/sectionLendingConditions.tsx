@@ -71,7 +71,7 @@ export const SectionLendingConditions = () => {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://drive.google.com/file/d/1beuDBeQEvotTu6CH6OcVJDaC8KxD7qzL/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1g7fYkEBiwWceK8tH8v1R24Ly8_hOsBsx/view?usp=sharing"
               className="flex gap-3 mt-6 cursor-pointer"
             >
               <div className="w-6 h-6">
@@ -102,7 +102,7 @@ export const SectionLendingConditions = () => {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://drive.google.com/file/d/1rVieNhJrO7D8nSWJhvkyz7AFDalbqERK/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1edg2xheylEvkg2_eBM9gdE7Cw0LOK411/view?usp=sharing"
               className="flex gap-3 mt-6 cursor-pointer"
             >
               <div className="w-6 h-6">
@@ -117,7 +117,7 @@ export const SectionLendingConditions = () => {
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://drive.google.com/file/d/1VJz7ARzk_Hrn7Xv7cs4rO4uO-I8KtHuk/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1uqzdt_gm23FtEdeRXeiI2iG9kQvk8X_Y/view?usp=sharing"
               className="flex gap-3 mt-6 cursor-pointer"
             >
               <div className="w-6 h-6">
