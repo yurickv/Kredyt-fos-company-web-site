@@ -3,13 +3,25 @@
 import { useState } from "react";
 import * as Yup from "yup";
 import { CalcResult } from "./calcResult";
-import { depositAccumPersent, depositTermPersent } from "@/const/depositData";
+import {
+  accumulativeDeposit,
+  DEPOSIT_MAX_SUM,
+  DEPOSIT_MIN_SUM,
+  depositTermPersent,
+} from "@/const/depositData";
 import { ModalWindow } from "../modalWindow";
+
+const ACCUMULATIVE = "Накопичувальний";
+
+const termsFor = (deposit: string) =>
+  deposit === ACCUMULATIVE
+    ? accumulativeDeposit.termine
+    : depositTermPersent.map((item) => item.term);
 
 const schema = Yup.object().shape({
   targetSum: Yup.number()
-    .min(1000, "Не менше 1000грн.")
-    .max(50000, "Не більше 50000грн.")
+    .min(DEPOSIT_MIN_SUM, `Не менше ${DEPOSIT_MIN_SUM}грн.`)
+    .max(DEPOSIT_MAX_SUM, `Не більше ${DEPOSIT_MAX_SUM}грн.`)
     .required("Обов'язкове поле"),
   duration: Yup.number().required("Обов'язкове поле"),
 });
@@ -20,6 +32,7 @@ export const SectionDepositCalc = () => {
     paymentTime: "Щомісячно",
     targetSum: 10000,
     duration: 12,
+    earlyReturnRate: accumulativeDeposit.rateOptions[0].earlyReturnRate,
   });
   const [errors, setErrors] = useState<{
     targetSum?: number;
@@ -31,9 +44,25 @@ export const SectionDepositCalc = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
+    setFormData((prevState) => {
+      const nextState = { ...prevState, [name]: value };
+      // Після зміни вкладу строк має лишатись одним із доступних для нього
+      if (name === "deposits") {
+        const terms = termsFor(value);
+        if (!terms.includes(prevState.duration)) {
+          nextState.duration = terms[0];
+        }
+      }
+      return nextState;
+    });
+  };
+
+  // Сума з клавіатури: лише цифри, не довше 7 знаків
+  const handleSumChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 7);
     setFormData((prevState) => ({
       ...prevState,
-      [name]: value,
+      targetSum: Number(digits),
     }));
   };
 
@@ -115,9 +144,10 @@ export const SectionDepositCalc = () => {
                       errors.targetSum ? "!ring-red-500" : ""
                     }`}
                     type="text"
-                    name="depositSum"
-                    value={formData.targetSum}
-                    onChange={handleDepositChange}
+                    inputMode="numeric"
+                    name="targetSum"
+                    value={formData.targetSum || ""}
+                    onChange={handleSumChange}
                     onBlur={validate}
                     required
                   />
@@ -130,8 +160,10 @@ export const SectionDepositCalc = () => {
                     className="absolute left-0 -bottom-1 w-full max-w-[552px] md:max-w-full lg:max-w-[552px] -mt-3.5 appearance-none rounded-md h-1"
                     style={{
                       background: `linear-gradient(to right, #79C2E1 ${
-                        formData.targetSum / 500
-                      }%, #808080 ${formData.targetSum / 500}%)`,
+                        (formData.targetSum / DEPOSIT_MAX_SUM) * 100
+                      }%, #808080 ${
+                        (formData.targetSum / DEPOSIT_MAX_SUM) * 100
+                      }%)`,
                     }}
                     type="range"
                     name="targetSum"
@@ -139,8 +171,8 @@ export const SectionDepositCalc = () => {
                     onChange={handleDepositChange}
                     onBlur={validate}
                     step={500}
-                    min={1000}
-                    max={50000}
+                    min={DEPOSIT_MIN_SUM}
+                    max={DEPOSIT_MAX_SUM}
                   />
                 </div>
               </div>
@@ -170,10 +202,10 @@ export const SectionDepositCalc = () => {
                           {item.term}
                         </option>
                       ))}
-                    {formData.deposits === "Накопичувальний" &&
-                      depositAccumPersent.map((item) => (
-                        <option key={item.term} value={item.term}>
-                          {item.term}
+                    {formData.deposits === ACCUMULATIVE &&
+                      accumulativeDeposit.termine.map((term) => (
+                        <option key={term} value={term}>
+                          {term}
                         </option>
                       ))}
                   </select>
@@ -184,6 +216,38 @@ export const SectionDepositCalc = () => {
                   )}
                 </div>
               </div>
+              {formData.deposits === ACCUMULATIVE && (
+                <div className="flex flex-col gap-2">
+                  <label className="text-netural_400 text-base">
+                    % при достроковому поверненні
+                  </label>
+                  <select
+                    className="rounded-md px-[10px] py-[14px] ring-2 ring-transparent hover:ring-primary_300 focus:ring-primary_300
+        transition-all duration-300 w-full max-w-[552px] md:max-w-full lg:max-w-[552px] outline-none
+         focus-within:ring-primary_300 active:ring-primary_300 text-primary_700"
+                    name="earlyReturnRate"
+                    value={formData.earlyReturnRate}
+                    onChange={handleDepositChange}
+                    required
+                  >
+                    {accumulativeDeposit.rateOptions.map((option) => {
+                      const rate =
+                        option.rate[
+                          accumulativeDeposit.termine.indexOf(formData.duration)
+                        ];
+                      return (
+                        <option
+                          key={option.earlyReturnRate}
+                          value={option.earlyReturnRate}
+                        >
+                          {option.earlyReturnRate} % — ставка{" "}
+                          {String(rate).replace(".", ",")} % річних
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+              )}
               <div className="flex flex-col gap-2">
                 <label className="text-netural_400 text-base">
                   Виплата відсотків
@@ -209,7 +273,14 @@ export const SectionDepositCalc = () => {
       </div>
       {isModalOpen && (
         <ModalWindow
-          formData={formData}
+          formData={{
+            ...formData,
+            // Варіант дострокового повернення є лише в накопичувального вкладу
+            earlyReturnRate:
+              formData.deposits === ACCUMULATIVE
+                ? formData.earlyReturnRate
+                : undefined,
+          }}
           title="Заявка на депозит"
           textButton="Надіслати заявку"
           style="yes"

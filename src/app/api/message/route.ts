@@ -12,6 +12,7 @@ export const POST = async (req: NextRequest) => {
     duration,
     targetSum,
     dateInput,
+    earlyReturnRate,
   } = (await req.json()) as {
     userName: string;
     phoneNumber: string;
@@ -22,6 +23,7 @@ export const POST = async (req: NextRequest) => {
     duration: number;
     targetSum: number;
     dateInput: string;
+    earlyReturnRate?: number | string;
   };
 
   if (!userName || !phoneNumber) {
@@ -52,6 +54,10 @@ export const POST = async (req: NextRequest) => {
 Вид депозиту - ${deposits}
 Термін - ${duration} міс.
 Сума - ${targetSum} грн.`;
+    if (earlyReturnRate) {
+      message += `
+% при достроковому поверненні - ${earlyReturnRate} %`;
+    }
   } else {
     message = `${titleMessage}
 Ім'я: ${userName}

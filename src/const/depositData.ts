@@ -7,10 +7,8 @@ export const depositTermPersent = [
   { term: 48, persent: 0.23 },
 ];
 
-export const depositAccumPersent = [
-  { term: 12, persent: 0.14 },
-  { term: 18, persent: 0.15 },
-];
+export const DEPOSIT_MIN_SUM = 1000;
+export const DEPOSIT_MAX_SUM = 150000;
 
 export const terminableDeposit = {
   title: 'Строковий',

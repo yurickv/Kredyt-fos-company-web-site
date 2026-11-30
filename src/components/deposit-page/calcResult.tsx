@@ -1,9 +1,11 @@
+import { DEPOSIT_MAX_SUM, DEPOSIT_MIN_SUM } from "@/const/depositData";
 import { resultPersent } from "@/helpers/calculationDepositSum";
 
 interface FormData {
   deposits: string;
   duration: number;
   targetSum: number;
+  earlyReturnRate?: number;
 }
 
 interface Props {
@@ -11,8 +13,13 @@ interface Props {
 }
 
 export const CalcResult: React.FC<Props> = ({ formData }) => {
-  const { deposits, duration, targetSum } = formData;
-  const persent = resultPersent(deposits, duration, targetSum);
+  const { deposits, duration, targetSum, earlyReturnRate } = formData;
+  const persent = resultPersent(
+    deposits,
+    duration,
+    targetSum,
+    earlyReturnRate
+  );
 
   const accruedCash = (targetSum * persent).toFixed(2);
   const taxes = (parseFloat(accruedCash) * 0.195).toFixed(2);
@@ -25,16 +32,18 @@ export const CalcResult: React.FC<Props> = ({ formData }) => {
       <div className="bg-primary_100 rounded-md border-l-4 border-l-primary_300 p-4">
         <p className="text-primary_700 text-[18px] font-bold">До виплати</p>
         <p className="text-primary_400 text-[32px] md:text-[40px] font-bold mt-3">
-          {200 > targetSum || targetSum > 50000 ? "..." : finalPaiment}
+          {DEPOSIT_MIN_SUM > targetSum || targetSum > DEPOSIT_MAX_SUM
+            ? "..."
+            : finalPaiment}
         </p>
       </div>
-      <ul className="mt-[34px] md:mt-[17px] flex flex-col gap-[34px] md:flex-row justify-between">
+      <ul className="mt-[34px] md:mt-[17px] flex flex-col gap-[34px] md:gap-4 md:flex-row justify-between">
         <li key="accrued" className="flex justify-between gap-4 md:flex-col">
           <div>
             <p className="text-primary_700">Нараховано %</p>
             <div className="w-[50px] h-1 rounded-full bg-primary_300 mt-2 md:mt-4"></div>
           </div>
-          <p className="text-primary_400 text-[20px] md:text-[32px] font-bold">
+          <p className="text-primary_400 text-[20px] md:text-2xl font-bold">
             {accruedCash.replace(".", ",")}
           </p>
         </li>
@@ -43,7 +52,7 @@ export const CalcResult: React.FC<Props> = ({ formData }) => {
             <p className="text-primary_700">Податки</p>
             <div className="w-[50px] h-1 rounded-full bg-primary_300 mt-2 md:mt-4"></div>
           </div>
-          <p className="text-primary_400 text-[20px] md:text-[32px] font-bold">
+          <p className="text-primary_400 text-[20px] md:text-2xl font-bold">
             {taxes.replace(".", ",")}
           </p>
         </li>
@@ -52,7 +61,7 @@ export const CalcResult: React.FC<Props> = ({ formData }) => {
             <p className="text-primary_700">Прибуток</p>
             <div className="w-[50px] h-1 rounded-full bg-primary_300 mt-2 md:mt-4"></div>
           </div>
-          <p className="text-primary_400 text-[20px] md:text-[32px] font-bold">
+          <p className="text-primary_400 text-[20px] md:text-2xl font-bold">
             {profit.replace(".", ",")}
           </p>
         </li>

@@ -9,6 +9,7 @@ interface ModalProps {
     duration?: number | undefined;
     targetSum?: number | undefined;
     dateInput?: string | undefined;
+    earlyReturnRate?: number | undefined;
   };
   title: string;
   textButton: string;
@@ -33,6 +34,7 @@ export const ConsultForm: React.FC<ModalProps> = ({
     duration: data.duration || "",
     targetSum: data.targetSum || "",
     dateInput: data.dateInput || "",
+    earlyReturnRate: data.earlyReturnRate || "",
   });
 
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(false);
@@ -79,6 +81,7 @@ export const ConsultForm: React.FC<ModalProps> = ({
           duration: "",
           targetSum: "",
           dateInput: "",
+          earlyReturnRate: "",
         });
       } else {
         toast.error("Failed to send message");
