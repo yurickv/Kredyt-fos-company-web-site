@@ -9,14 +9,43 @@ import {
   DEPOSIT_MIN_SUM,
   depositTermPersent,
 } from "@/const/depositData";
+import {
+  accumulativeOptionsFor,
+  accumulativeTerms,
+} from "@/helpers/calculationDepositSum";
+import { termLabel } from "@/helpers/depositTerm";
 import { ModalWindow } from "../modalWindow";
 
 const ACCUMULATIVE = "Накопичувальний";
 
 const termsFor = (deposit: string) =>
   deposit === ACCUMULATIVE
-    ? accumulativeDeposit.termine
+    ? accumulativeTerms.map((item) => item.value)
     : depositTermPersent.map((item) => item.term);
+
+interface CalcState {
+  deposits: string;
+  paymentTime: string;
+  targetSum: number;
+  duration: number;
+  earlyReturnRate: number;
+}
+
+// Строк має бути доступним для вкладу, а варіант ставки — для строку
+const withValidOptions = (state: CalcState): CalcState => {
+  const terms = termsFor(state.deposits);
+  const duration = terms.includes(state.duration) ? state.duration : terms[0];
+  let { earlyReturnRate } = state;
+  if (state.deposits === ACCUMULATIVE) {
+    const available = accumulativeOptionsFor(duration).map(
+      (option) => option.earlyReturnRate
+    );
+    if (!available.includes(earlyReturnRate)) {
+      earlyReturnRate = available[0];
+    }
+  }
+  return { ...state, duration, earlyReturnRate };
+};
 
 const schema = Yup.object().shape({
   targetSum: Yup.number()
@@ -44,17 +73,9 @@ export const SectionDepositCalc = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prevState) => {
-      const nextState = { ...prevState, [name]: value };
-      // Після зміни вкладу строк має лишатись одним із доступних для нього
-      if (name === "deposits") {
-        const terms = termsFor(value);
-        if (!terms.includes(prevState.duration)) {
-          nextState.duration = terms[0];
-        }
-      }
-      return nextState;
-    });
+    setFormData((prevState) =>
+      withValidOptions({ ...prevState, [name]: value })
+    );
   };
 
   // Сума з клавіатури: лише цифри, не довше 7 знаків
@@ -71,17 +92,12 @@ export const SectionDepositCalc = () => {
   ) => {
     const { name, value } = e.target;
     const parsedValue = parseFloat(value);
-    if (!isNaN(parsedValue)) {
-      setFormData((prevState) => ({
+    setFormData((prevState) =>
+      withValidOptions({
         ...prevState,
-        [name]: parsedValue,
-      }));
-    } else {
-      setFormData((prevState) => ({
-        ...prevState,
-        [name]: 0,
-      }));
-    }
+        [name]: isNaN(parsedValue) ? 0 : parsedValue,
+      })
+    );
   };
 
   const validate = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -178,7 +194,7 @@ export const SectionDepositCalc = () => {
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-netural_400 text-base">
-                  Строк вкладу (к-сть місяців)
+                  Строк вкладу
                 </label>
                 <div className="relative">
                   <select
@@ -193,19 +209,19 @@ export const SectionDepositCalc = () => {
                     {formData.deposits === "Строковий" &&
                       depositTermPersent.map((item) => (
                         <option key={item.term} value={item.term}>
-                          {item.term}
+                          {termLabel(item.term)}
                         </option>
                       ))}
                     {formData.deposits === "На вимогу" &&
                       depositTermPersent.map((item) => (
                         <option key={item.term} value={item.term}>
-                          {item.term}
+                          {termLabel(item.term)}
                         </option>
                       ))}
                     {formData.deposits === ACCUMULATIVE &&
-                      accumulativeDeposit.termine.map((term) => (
-                        <option key={term} value={term}>
-                          {term}
+                      accumulativeTerms.map((term) => (
+                        <option key={term.value} value={term.value}>
+                          {term.label}
                         </option>
                       ))}
                   </select>
@@ -230,21 +246,15 @@ export const SectionDepositCalc = () => {
                     onChange={handleDepositChange}
                     required
                   >
-                    {accumulativeDeposit.rateOptions.map((option) => {
-                      const rate =
-                        option.rate[
-                          accumulativeDeposit.termine.indexOf(formData.duration)
-                        ];
-                      return (
-                        <option
-                          key={option.earlyReturnRate}
-                          value={option.earlyReturnRate}
-                        >
-                          {option.earlyReturnRate} % — ставка{" "}
-                          {String(rate).replace(".", ",")} % річних
-                        </option>
-                      );
-                    })}
+                    {accumulativeOptionsFor(formData.duration).map((option) => (
+                      <option
+                        key={option.earlyReturnRate}
+                        value={option.earlyReturnRate}
+                      >
+                        {option.earlyReturnRate} % — ставка{" "}
+                        {String(option.rate).replace(".", ",")} % річних
+                      </option>
+                    ))}
                   </select>
                 </div>
               )}
@@ -279,6 +289,13 @@ export const SectionDepositCalc = () => {
             earlyReturnRate:
               formData.deposits === ACCUMULATIVE
                 ? formData.earlyReturnRate
+                : undefined,
+            // Строк у днях («100 днів») передаємо готовим підписом
+            durationLabel:
+              formData.deposits === ACCUMULATIVE
+                ? accumulativeTerms.find(
+                    (item) => item.days && item.value === formData.duration
+                  )?.label
                 : undefined,
           }}
           title="Заявка на депозит"

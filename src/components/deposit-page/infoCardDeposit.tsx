@@ -3,8 +3,11 @@ import { Fragment } from "react";
 import { ArrowIcon } from "../icons/depositPage/arrowIcon";
 import { FailureIcon } from "../icons/depositPage/failureIcon";
 import { SuccessIcon } from "../icons/depositPage/successIcon";
+import type { DepositTerm } from "@/const/depositData";
+import { termLabel } from "@/helpers/depositTerm";
 
 interface RateOption {
+  termine: DepositTerm[];
   rate: number[];
   earlyReturnRate?: number;
 }
@@ -15,7 +18,7 @@ interface Terms {
   termTwo: boolean;
   termThree: boolean;
   termFour: boolean;
-  termine: number[] | string[];
+  termine?: DepositTerm[];
   rate?: number[];
   rateOptions?: RateOption[];
 }
@@ -26,16 +29,6 @@ interface Props {
 
 const EARLY_RETURN_LABEL = "% при достроковому поверненні";
 
-const monthWord = (term: number | string) => {
-  if (typeof term !== "number") return "місяців";
-  const mod10 = term % 10;
-  const mod100 = term % 100;
-  if (mod10 === 1 && mod100 !== 11) return "місяць";
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-    return "місяці";
-  return "місяців";
-};
-
 const formatRate = (rate: number) => String(rate).replace(".", ",");
 
 export const InfoCardDeposit: React.FC<Props> = ({ term }) => {
@@ -45,11 +38,11 @@ export const InfoCardDeposit: React.FC<Props> = ({ term }) => {
     termTwo,
     termThree,
     termFour,
-    termine,
+    termine = [],
     rate = [],
     rateOptions,
   } = term;
-  const options: RateOption[] = rateOptions ?? [{ rate }];
+  const options: RateOption[] = rateOptions ?? [{ termine, rate }];
   const hasEarlyReturn = options.some(
     (option) => option.earlyReturnRate !== undefined
   );
@@ -179,12 +172,12 @@ export const InfoCardDeposit: React.FC<Props> = ({ term }) => {
                   <div className="col-span-full border-t border-primary_200 mb-2" />
                 )}
                 <ul>
-                  {termine.map((item) => (
+                  {option.termine.map((item) => (
                     <li
-                      key={item}
+                      key={termLabel(item)}
                       className="lg:text-[18px] text-primary_700 pb-2"
                     >
-                      {item} {monthWord(item)}
+                      {termLabel(item)}
                     </li>
                   ))}
                 </ul>

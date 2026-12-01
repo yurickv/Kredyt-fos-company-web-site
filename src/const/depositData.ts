@@ -29,18 +29,34 @@ export const onDemandDeposit = {
   termine: ['1-48'],
   rate: [8],
 };
+
+// Строк вкладу: число — місяці, рядок — діапазон місяців ('1-48'), { days: 100 } — дні
+export type DepositTerm = number | string | { days: number };
+
+export interface DepositRateOption {
+  termine: DepositTerm[];
+  rate: number[];
+  earlyReturnRate: number;
+}
+
+// Два варіанти ставок: вища ставка — нижчий % перерахунку при достроковому поверненні.
+// У кожному варіанті свої строки (termine), ставки (rate) йдуть у тому ж порядку.
+const accumulativeRateOptions: DepositRateOption[] = [
+  {
+    termine: [{ days: 100 }, 12, 18, 24],
+    rate: [16, 15.5, 17, 18],
+    earlyReturnRate: 2,
+  },
+  { termine: [12, 18, 24], rate: [12, 13, 14], earlyReturnRate: 8 },
+];
+
 export const accumulativeDeposit = {
   title: 'Накопичувальний',
   termOne: true,
   termTwo: true,
   termThree: false,
   termFour: true,
-  termine: [3, 12, 18, 24],
-  // Два варіанти ставок: вища ставка — нижчий % перерахунку при достроковому поверненні
-  rateOptions: [
-    { rate: [16, 15.5, 17, 18], earlyReturnRate: 2 },
-    { rate: [16, 12, 13, 14], earlyReturnRate: 8 },
-  ],
+  rateOptions: accumulativeRateOptions,
 };
 
 export const depositDocuments = [

@@ -11,6 +11,7 @@ interface ModalProps {
     targetSum?: number | undefined;
     dateInput?: string | undefined;
     earlyReturnRate?: number | undefined;
+    durationLabel?: string | undefined;
   };
   title: string;
   textButton: string;
